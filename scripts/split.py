@@ -41,7 +41,9 @@ RULES = [
     # The licenses (rx-rust's dist-toolchain*.sh, from toolchain releases
     # after 2026-11-18): the Rust project's and llvm-project's with rustc
     # (which has rust-lld and LLVM in it), QEMU's GPL-2.0 with qemu-system-rx.
-    ("rustc", r"(COPYRIGHT|LICENSE-APACHE|LICENSE-MIT|LICENSE\.TXT)"),
+    # THIRD_PARTY_LICENSES (rx-rust#220: every component's notices and texts,
+    # after 2026-12-01) with rustc, like the SBOMs it goes with.
+    ("rustc", r"(COPYRIGHT|LICENSE-APACHE|LICENSE-MIT|LICENSE\.TXT|THIRD_PARTY_LICENSES)"),
     ("rx-qemu", r"COPYING\.QEMU"),
     ("rustc", r"bin/(rustc|rust-lldb)(\.exe)?"),
     ("rustc", r"bin/rustc_driver-[0-9a-f]+\.dll"),
