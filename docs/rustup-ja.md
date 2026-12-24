@@ -28,6 +28,54 @@ installed の一覧に `rx-core` があることを確かめる。
 `1.100.0-2026-11-17` 以前のツールチェーンには `rx-core` がなく、4 章の
 `-Zbuild-std` と `RUSTC_BOOTSTRAP=1` が必須になる。そのときは `rust-src` も要る。
 
+### どのツールチェーンが RX 用か
+
+`rustup toolchain list` には名前しか出ず、`1.100.0-2026-11-18` は公式の
+ツールチェーンと見分けがつかない。RX 用かどうかは rustc に聞く。
+
+```sh
+rustc +<TC> -V                                # 末尾に (CDEF-inc RX fork)
+rustc +<TC> --print target-list | grep '^rx-' # rx-none-elf が出る
+```
+
+入れたツールチェーンを一度に調べるには:
+
+```sh
+for t in $(rustup toolchain list | cut -d' ' -f1); do
+  printf '%-45s %s\n' "$t" "$(rustc +$t -V)"
+done
+```
+
+PowerShell では:
+
+```powershell
+rustup toolchain list | ForEach-Object {
+  $t = ($_ -split ' ')[0]
+  "{0,-45} {1}" -f $t, (rustc "+$t" -V)
+}
+```
+
+`(CDEF-inc RX fork)` が付いた行が RX 用。
+
+### 見分けやすい別名を付ける
+
+rustup は dist サーバのツールチェーンに `X.Y.Z-日付` 以外の名前を許さない。
+一覧で見分けたいときは、入れた後に `rx-` で始まる別名をリンクで足す。
+
+```sh
+rustup toolchain link rx-2026-11-18 "$(rustc +1.100.0-2026-11-18 --print sysroot)"
+```
+
+PowerShell では `rustup toolchain link rx-2026-11-18 (rustc +1.100.0-2026-11-18 --print sysroot)`。
+
+- `rustup toolchain list` に `rx-2026-11-18` が並び、`cargo +rx-2026-11-18 build` で使える。
+- 別名は中身を共有するだけなので、コンポーネントの追加
+  （`rustup component add ... --toolchain`）と削除は元の名前で行う。別名には
+  `--toolchain` が使えない。
+- 別名はその PC にしかない。リポジトリに置く `rust-toolchain.toml` には元の名前を書く。
+- 元のツールチェーンを消したら、別名も `rustup toolchain uninstall rx-2026-11-18` で消す。
+  消すのはリンクだけ。
+
 ## 2. プロジェクトでツールチェーンを選ぶ
 
 プロジェクトのディレクトリで次のどちらかを行う。
