@@ -55,6 +55,24 @@ A toolchain is named after the Rust release that rustc is based on and the date 
 
 `rustc -V` says which one you have: `rustc 1.100.0 (c8a526039 2026-11-18) (CDEF-inc RX fork)`.
 
+`rustup toolchain list` shows only the names, so `1.100.0-2026-11-18` looks like an official toolchain there. To see which installed toolchains are for RX, ask each rustc:
+
+```bash
+for t in $(rustup toolchain list | cut -d' ' -f1); do
+  printf '%-45s %s\n' "$t" "$(rustc +$t -V)"
+done
+```
+
+The RX ones end in `(CDEF-inc RX fork)`, and `rustc +TC --print target-list` lists `rx-none-elf` for them. In PowerShell: `rustup toolchain list | ForEach-Object { $t = ($_ -split ' ')[0]; "{0,-45} {1}" -f $t, (rustc "+$t" -V) }`.
+
+For a name that stands out in the list, link an alias after the install:
+
+```bash
+rustup toolchain link rx-2026-11-18 "$(rustc +1.100.0-2026-11-18 --print sysroot)"
+```
+
+Then `cargo +rx-2026-11-18 build` works too. The alias shares the files: add or remove components with the original name (an alias takes no `--toolchain`), and keep the original name in a `rust-toolchain.toml` you commit, since the alias exists only on your machine. After uninstalling the toolchain, `rustup toolchain uninstall rx-2026-11-18` removes the alias (only the link).
+
 The toolchains and their components are in [Releases](https://github.com/CDEF-inc/rx-rust-dist/releases).
 
 ## Components
