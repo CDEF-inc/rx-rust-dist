@@ -1,0 +1,241 @@
+manifest-version = "2"
+date = "2026-12-25"
+
+[pkg.cargo]
+version = "1.100.0 (3acc79c0c 2026-11-05)"
+
+[pkg.cargo.target."x86_64-pc-windows-msvc"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/cargo-1.101.0-x86_64-pc-windows-msvc.tar.xz"
+xz_hash = "da065fec90f4c1e1d3bf7e9ac1403011f351a664ceac1db4c4b885970a0af8ec"
+
+[pkg.cargo.target."x86_64-unknown-linux-gnu"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+xz_hash = "9fc4e67679bb4a3032e7ba1bab0ad488795d6e78cdf52eafea1920e7d2c2924b"
+
+[pkg.llvm-tools]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.llvm-tools.target."x86_64-pc-windows-msvc"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/llvm-tools-1.101.0-x86_64-pc-windows-msvc.tar.xz"
+xz_hash = "5fa1263f9a31ab5e4ceb11a086742d71421b4021ec4fa22cda4926a1ffce4a77"
+
+[pkg.llvm-tools.target."x86_64-unknown-linux-gnu"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/llvm-tools-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+xz_hash = "438b57f7357b34cdd327a4a42240fefbf5c69b2bd50a6013ac4e7e45c703d000"
+
+[pkg.rust-src]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rust-src.target."*"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rust-src-1.101.0.tar.xz"
+xz_hash = "3f60af762ac03411ce1e725aa0b1e0fb984c1f9d346b3c3a0ff949e6ca3ecd52"
+
+[pkg.rust-std]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rust-std.target."x86_64-pc-windows-msvc"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rust-std-1.101.0-x86_64-pc-windows-msvc.tar.xz"
+xz_hash = "0bad70a25bcf86c9fed8ce83522b77ea8780724722cd5454a23a7cd1b5ab5cb5"
+
+[pkg.rust-std.target."x86_64-unknown-linux-gnu"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+xz_hash = "a9220c328d3d2d05153acec73d6c32c9f83d06708f99fea0f59e1dc88747bdf1"
+
+[pkg.rustc]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rustc.target."x86_64-pc-windows-msvc"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rustc-1.101.0-x86_64-pc-windows-msvc.tar.xz"
+xz_hash = "c2a591bb85e0b0a328be25f84822300989a18bb8acb6a166e7890457cd15737a"
+
+[pkg.rustc.target."x86_64-unknown-linux-gnu"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+xz_hash = "720b3fd961eab6589e426eba9b0584f16bc1a67cce5c0aba6b35c01c5c8fb6a0"
+
+[pkg.rx-core]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-core.target."*"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-core-1.101.0.tar.xz"
+xz_hash = "dc8f0df42a93ff6019d1a2189163562b43983143bd49c7cc56b78460aaad0d29"
+
+[pkg.rx-core-rxv1]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-core-rxv1.target."*"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-core-rxv1-1.101.0.tar.xz"
+xz_hash = "cff911115312d2ac8787435a8c8a0a9172b8f39f3648aec1387569c5dd9f93f9"
+
+[pkg.rx-core-rxv2f]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-core-rxv2f.target."*"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-core-rxv2f-1.101.0.tar.xz"
+xz_hash = "e576fa89c2593ffd5b7415ced273531a1455ac510353a9a8d5f0c40c39786c1c"
+
+[pkg.rx-core-rxv3f]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-core-rxv3f.target."*"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-core-rxv3f-1.101.0.tar.xz"
+xz_hash = "2939b4cab7a0dfadab099ea9d23835e7052839f43804efd04093ed6482ace3a7"
+
+[pkg.rx-core-rxv3fd]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-core-rxv3fd.target."*"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-core-rxv3fd-1.101.0.tar.xz"
+xz_hash = "f9f1f9635886bc53007038c6002997e73b7fe424c320416da7f1046e0db0d473"
+
+[pkg.rx-lldb]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-lldb.target."x86_64-pc-windows-msvc"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-lldb-1.101.0-x86_64-pc-windows-msvc.tar.xz"
+xz_hash = "a80a23a7ffa9efca02549c7014190b496838b30f9cd871e5517be89d66da3f44"
+
+[pkg.rx-lldb.target."x86_64-unknown-linux-gnu"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-lldb-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+xz_hash = "66bc64ad8a4b8755e9d83e22a652d32d769593abdaeac2b6c27426a8f7441245"
+
+[pkg.rx-qemu]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rx-qemu.target."x86_64-pc-windows-msvc"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-qemu-1.101.0-x86_64-pc-windows-msvc.tar.xz"
+xz_hash = "431fa47691c28abaacd32bc035e7aaac5ce031390d573178d9f89ffcb6d1ef89"
+
+[pkg.rx-qemu.target."x86_64-unknown-linux-gnu"]
+available = true
+xz_url = "https://github.com/CDEF-inc/rx-rust-dist/releases/download/1.101.0-2026-12-25/rx-qemu-1.101.0-x86_64-unknown-linux-gnu.tar.xz"
+xz_hash = "ffb7bf32ab1bd5ce976674dac93521155d9da3f153b31ddb7353ccc5a0f1b9d9"
+
+[pkg.rust]
+version = "1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)"
+
+[pkg.rust.target."x86_64-pc-windows-msvc"]
+available = true
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rustc"
+target = "x86_64-pc-windows-msvc"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rust-std"
+target = "x86_64-pc-windows-msvc"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "cargo"
+target = "x86_64-pc-windows-msvc"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rust-src"
+target = "*"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rx-core-rxv1"
+target = "*"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rx-core-rxv2f"
+target = "*"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rx-core-rxv3f"
+target = "*"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rx-core-rxv3fd"
+target = "*"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".components]]
+pkg = "rx-core"
+target = "*"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".extensions]]
+pkg = "llvm-tools"
+target = "x86_64-pc-windows-msvc"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".extensions]]
+pkg = "rx-qemu"
+target = "x86_64-pc-windows-msvc"
+
+[[pkg.rust.target."x86_64-pc-windows-msvc".extensions]]
+pkg = "rx-lldb"
+target = "x86_64-pc-windows-msvc"
+
+[pkg.rust.target."x86_64-unknown-linux-gnu"]
+available = true
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rustc"
+target = "x86_64-unknown-linux-gnu"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rust-std"
+target = "x86_64-unknown-linux-gnu"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "cargo"
+target = "x86_64-unknown-linux-gnu"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rust-src"
+target = "*"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rx-core-rxv1"
+target = "*"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rx-core-rxv2f"
+target = "*"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rx-core-rxv3f"
+target = "*"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rx-core-rxv3fd"
+target = "*"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".components]]
+pkg = "rx-core"
+target = "*"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".extensions]]
+pkg = "llvm-tools"
+target = "x86_64-unknown-linux-gnu"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".extensions]]
+pkg = "rx-qemu"
+target = "x86_64-unknown-linux-gnu"
+
+[[pkg.rust.target."x86_64-unknown-linux-gnu".extensions]]
+pkg = "rx-lldb"
+target = "x86_64-unknown-linux-gnu"
+
+[profiles]
+minimal = ["rustc", "rust-std", "cargo", "rust-src", "rx-core-rxv1", "rx-core-rxv2f", "rx-core-rxv3f", "rx-core-rxv3fd", "rx-core"]
+default = ["rustc", "rust-std", "cargo", "rust-src", "rx-core-rxv1", "rx-core-rxv2f", "rx-core-rxv3f", "rx-core-rxv3fd", "rx-core", "llvm-tools", "rx-qemu", "rx-lldb"]
+complete = ["rustc", "rust-std", "cargo", "rust-src", "rx-core-rxv1", "rx-core-rxv2f", "rx-core-rxv3f", "rx-core-rxv3fd", "rx-core", "llvm-tools", "rx-qemu", "rx-lldb"]
+
+[renames.llvm-tools-preview]
+to = "llvm-tools"
