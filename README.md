@@ -33,6 +33,23 @@ Remove-Item Env:RUSTUP_DIST_SERVER
 
 ## Build for RX
 
+From the 1.101 toolchain on (`1.101.0-DATE`), there is one RX target per instruction set and FPU, each with its prebuilt `core`, `alloc` and `compiler_builtins` (an `rx-core-*` component, in every profile):
+
+| Target | Component | Devices |
+|---|---|---|
+| `rxv1-none-elf` | `rx-core-rxv1` | RX100; RXv1 parts (RX62N/63N); soft-float, IEEE-exact |
+| `rxv2f-none-elf` | `rx-core-rxv2f` | RX200, RX23T/24T, RX64M, RX71M, RX72T |
+| `rxv3f-none-elf` | `rx-core-rxv3f` | RX66T, RX660 (RXv3 without the DFPU) |
+| `rxv3fd-none-elf` | `rx-core-rxv3fd` | RX72M/72N/66N; RX74N/74M with `-C target-cpu=rxv3e` |
+
+The `f` targets use the FPU (and on `rxv3fd`, the DFPU) with `flush-denormals` on: denormals become zero. Code that needs IEEE-exact denormals uses `rxv1-none-elf` or `-C target-feature=-flush-denormals`.
+
+```bash
+cargo +1.101.0-DATE build --release --target rxv3fd-none-elf
+```
+
+`rx-none-elf` (component `rx-core`) is deprecated: the 1.101 toolchain still has it, unchanged, and the 1.102 one will not.
+
 From `1.100.0-2026-11-18` on, the toolchain has a prebuilt `core`, `alloc` and `compiler_builtins` for `rx-none-elf` (the `rx-core` component, in every profile). They are built for RXv1, so they run on every RX core; your crate's own code follows its `target-cpu`. Inline assembly (`asm!`), c-variadic definitions and the RX target features (`fpu`, `dfpu`, `rxv2`, `rxv3`, `rxv3e`, `flush-denormals`, `relax`) are stable in this toolchain. A plain build works, with no `RUSTC_BOOTSTRAP`:
 
 ```bash
@@ -81,7 +98,8 @@ The toolchains and their components are in [Releases](https://github.com/CDEF-in
 |---|---|---|
 | `rustc` | rustc, rust-lld, rust-lldb and rustc's LLDB formatters | minimal |
 | `rust-std` | the host's standard library, for build scripts and proc macros | minimal |
-| `rx-core` | `rx-none-elf`'s prebuilt `core`, `alloc` and `compiler_builtins` (RXv1 code; from `1.100.0-2026-11-18`) | minimal |
+| `rx-core-rxv1`, `rx-core-rxv2f`, `rx-core-rxv3f`, `rx-core-rxv3fd` | the prebuilt `core`, `alloc` and `compiler_builtins` of `rxv1/rxv2f/rxv3f/rxv3fd-none-elf` (from the 1.101 toolchain) | minimal |
+| `rx-core` | `rx-none-elf`'s prebuilt `core`, `alloc` and `compiler_builtins` (RXv1 code; from `1.100.0-2026-11-18`; deprecated, the last release with it is the 1.101 one) | minimal |
 | `cargo` | cargo | minimal |
 | `rust-src` | the library sources, for `-Zbuild-std` | minimal |
 | `llvm-tools` | `ld.lld`, `llvm-objdump`, `llvm-objcopy`, `llvm-nm`, ... and the same as `rx-elf-*` | default |

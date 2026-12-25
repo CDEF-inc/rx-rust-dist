@@ -13,6 +13,10 @@
 # -Zbuild-std=core (RUSTC_BOOTSTRAP=1), and links with the toolchain's
 # rust-lld; llvm-objdump disassembles it; qemu-system-rx and lldb start.
 #
+# From the 1.101 toolchain on, the same build without RUSTC_BOOTSTRAP also
+# runs for each of rxv1/rxv2f/rxv3f/rxv3fd-none-elf on its rx-core-*
+# component, when they are installed (PER_TARGET=1 requires them).
+#
 # Releases before toolchain-2026-11-18 have no rx-core: then
 # the build without RUSTC_BOOTSTRAP is skipped, unless PREBUILT_STD=1 asks
 # for it (and fails).
@@ -99,6 +103,29 @@ if [ -n "$prebuilt" ]; then
   "$bin/ld.lld" -e _psw -u _psw -u _add_mul --gc-sections -o "$tmp/prebuilt.elf" "$lib"
   "$bin/llvm-objdump" -d "$tmp/prebuilt.elf" | grep -A4 '<_psw>:' | grep -q 'mvfc'
   echo "ok: built without RUSTC_BOOTSTRAP on the prebuilt rx-none-elf core"
+fi
+# The per-baseline targets, each on its prebuilt core.
+per_target=${PER_TARGET:-}
+if ls "$sysroot"/lib/rustlib/rxv3fd-none-elf/lib/libcore-*.rlib > /dev/null 2>&1; then
+  per_target=1
+elif [ -n "$per_target" ]; then
+  echo "the rx-core-* components (prebuilt cores of the RX targets) are not installed" >&2; exit 1
+else
+  echo "no rx-core-* (a release before the 1.101 toolchain): skipping the per-target builds"
+fi
+if [ -n "$per_target" ]; then
+  for t in rxv1-none-elf rxv2f-none-elf rxv3f-none-elf rxv3fd-none-elf; do
+    (cd "$tmp/demo" && env -u RUSTC_BOOTSTRAP RUSTFLAGS="--cfg prebuilt_std --check-cfg cfg(prebuilt_std)" \
+      "$rustup" run "$tc" cargo build --release --target $t --target-dir target-prebuilt) \
+      2>&1 | tee "$tmp/prebuilt-$t.log"
+    [ "${PIPESTATUS[0]}" = 0 ] || exit 1
+    if grep -q "Compiling core " "$tmp/prebuilt-$t.log"; then
+      echo "cargo built core from source for $t instead of using the prebuilt one" >&2; exit 1
+    fi
+    "$bin/ld.lld" -e _psw -u _psw -u _add_mul --gc-sections -o "$tmp/prebuilt-$t.elf" \
+      "$tmp/demo/target-prebuilt/$t/release/libdemo.a"
+    echo "ok: built for $t without RUSTC_BOOTSTRAP on its prebuilt core"
+  done
 fi
 (cd "$tmp/demo" && RUSTC_BOOTSTRAP=1 "$rustup" run "$tc" cargo build --release \
   --target rx-none-elf -Zbuild-std=core)

@@ -21,6 +21,22 @@ rustup component list --toolchain <TC> --installed
 RUSTUP_DIST_SERVER=https://cdef-inc.github.io/rx-rust-dist rustup toolchain install 1.100.0-2026-11-18
 ```
 
+1.101 のツールチェーン（`1.101.0-日付`）からは、RX のターゲットが命令セットと FPU ごとに
+分かれ、それぞれのビルド済み `core`、`alloc`、`compiler_builtins` がコンポーネント
+`rx-core-rxv1`・`rx-core-rxv2f`・`rx-core-rxv3f`・`rx-core-rxv3fd` としてどのプロファイルにも入る。
+
+| ターゲット | デバイス |
+|---|---|
+| `rxv1-none-elf` | RX100、RXv1（RX62N/63N）。ソフト浮動小数点で IEEE どおり |
+| `rxv2f-none-elf` | RX200、RX23T/24T、RX64M、RX71M、RX72T |
+| `rxv3f-none-elf` | RX66T、RX660（DFPU なしの RXv3） |
+| `rxv3fd-none-elf` | RX72M/72N/66N。RX74N/74M は `-C target-cpu=rxv3e` を足す |
+
+f の付くターゲットは FPU（rxv3fd は DFPU も）を使い、`flush-denormals` が既定で有効
+（非正規化数はゼロになる）。非正規化数まで IEEE どおりにしたいコードは `rxv1-none-elf`
+か `-C target-feature=-flush-denormals` を使う。`rx-none-elf`（コンポーネント `rx-core`）は
+非推奨で、1.101 のツールチェーンには今までどおり入るが、1.102 では無くなる。
+
 `1.100.0-2026-11-18` 以降は、`rx-none-elf` 用のビルド済み `core`、`alloc`、
 `compiler_builtins`（コンポーネント `rx-core`）がどのプロファイルにも入る。
 installed の一覧に `rx-core` があることを確かめる。
@@ -35,7 +51,7 @@ installed の一覧に `rx-core` があることを確かめる。
 
 ```sh
 rustc +<TC> -V                                # 末尾に (CDEF-inc RX fork)
-rustc +<TC> --print target-list | grep '^rx-' # rx-none-elf が出る
+rustc +<TC> --print target-list | grep '^rx' # rx-none-elf（1.101 からは rxv1-none-elf なども）が出る
 ```
 
 入れたツールチェーンを一度に調べるには:
@@ -116,6 +132,17 @@ target = "rx-none-elf"
 [target.rx-none-elf]
 # target-cpu: QEMU の RX62N は rxv1、RX72M は rxv3、RX74N / RX74M は rxv3e
 rustflags = ["-C", "link-arg=-Tlink.x", "-C", "target-cpu=rxv3"]
+```
+
+1.101 のツールチェーンでは、デバイスに合うターゲットを選ぶ（RX72M なら）:
+
+```toml
+[build]
+target = "rxv3fd-none-elf"
+
+[target.rxv3fd-none-elf]
+# RX74N / RX74M は "-C", "target-cpu=rxv3e" を足す
+rustflags = ["-C", "link-arg=-Tlink.x"]
 ```
 
 `[unstable] build-std` は書かない。書いても `RUSTC_BOOTSTRAP` なしでは cargo が

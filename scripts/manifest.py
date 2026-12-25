@@ -11,15 +11,20 @@ dist/DATE/channel-rust-X.Y.Z.toml from RUSTUP_DIST_SERVER.
 import json
 import sys
 
-# What each profile installs. rx-core is rx-none-elf's prebuilt core, alloc
-# and compiler_builtins (from toolchain-2026-11-18 on), so programs build
-# without -Zbuild-std; rust-src is for -Zbuild-std.
-MINIMAL = ["rustc", "rust-std", "cargo", "rust-src", "rx-core"]
+# What each profile installs. The rx-core components are the prebuilt core,
+# alloc and compiler_builtins of the RX targets, so programs build without
+# -Zbuild-std: rx-core-rxv1 / -rxv2f / -rxv3f / -rxv3fd for
+# rxv1/rxv2f/rxv3f/rxv3fd-none-elf (from the 1.101 toolchain on), rx-core
+# for the deprecated rx-none-elf (from toolchain-2026-11-18 on; it goes at
+# the 1.102 port). rust-src is for -Zbuild-std.
+RX_CORES = ["rx-core-rxv1", "rx-core-rxv2f", "rx-core-rxv3f", "rx-core-rxv3fd", "rx-core"]
+MINIMAL = ["rustc", "rust-std", "cargo", "rust-src"] + RX_CORES
 DEFAULT = MINIMAL + ["llvm-tools", "rx-qemu", "rx-lldb"]
 # The same for every host (target "*").
-SHARED = ("rust-src", "rx-core")
-# Releases before toolchain-2026-11-18 have no rx-core.
-OPTIONAL = ("rx-core",)
+SHARED = ("rust-src",) + tuple(RX_CORES)
+# Older releases lack some of them: before toolchain-2026-11-18 there is no
+# rx-core, before the 1.101 toolchain no per-target one.
+OPTIONAL = tuple(RX_CORES)
 
 
 def q(s):
