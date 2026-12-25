@@ -7,13 +7,16 @@ ROOT is the extracted archive (rx-toolchain-x86_64-linux/ or
 rx-toolchain-x86_64-windows/), HOST its host triple. For each component this
 writes OUTDIR/COMPONENT-VERSION-HOST.tar.xz (rust-src: rust-src-VERSION.tar.xz)
 in the rust-installer format that rustup installs, and prints one JSON line:
-{"pkg", "target", "file", "sha256", "files"}. rust-src and rx-core (rx-none-elf's
-prebuilt core, alloc and compiler_builtins) are the same for every host
-(target "*"): --host-only leaves them out, for all hosts but one.
+{"pkg", "target", "file", "sha256", "files"}. rust-src and the rx-core
+components (the prebuilt core, alloc and compiler_builtins of the RX targets:
+rx-core-rxv1, rx-core-rxv2f, rx-core-rxv3f and rx-core-rxv3fd for
+rxv1/rxv2f/rxv3f/rxv3fd-none-elf, and rx-core for the deprecated rx-none-elf)
+are the same for every host (target "*"): --host-only leaves them out, for
+all hosts but one.
 
-rx-core is not rust-std for rx-none-elf: rustup's profiles install only the
-host's rust-std, so a user would have to add the target by hand. As a "*"
-component, like rust-src, every profile installs it.
+The rx-core components are not rust-std for their targets: rustup's profiles
+install only the host's rust-std, so a user would have to add the targets by
+hand. As "*" components, like rust-src, every profile installs them.
 
 Every file of the archive goes into exactly one component; a file that no rule
 matches is an error, so a new file in the archive is not dropped silently.
@@ -32,7 +35,16 @@ import sys
 import tarfile
 
 # The components that are the same for every host (target "*").
-SHARED = ("rust-src", "rx-core")
+# The RX targets and their rx-core components (from the 1.101 toolchain on;
+# rx-none-elf's rx-core is deprecated and goes at the 1.102 port).
+RX_CORES = {
+    "rx-core-rxv1": "rxv1-none-elf",
+    "rx-core-rxv2f": "rxv2f-none-elf",
+    "rx-core-rxv3f": "rxv3f-none-elf",
+    "rx-core-rxv3fd": "rxv3fd-none-elf",
+    "rx-core": "rx-none-elf",
+}
+SHARED = ("rust-src",) + tuple(RX_CORES)
 
 # (component, pattern). The first match wins. Paths are relative to ROOT,
 # with "/" separators. {host} is the host triple.
@@ -49,7 +61,7 @@ RULES = [
     ("rustc", r"lib/rustlib/{host}/bin/.*"),
     ("rustc", r"lib/rustlib/etc/.*"),
     ("rust-std", r"lib/rustlib/{host}/lib/.*"),
-    ("rx-core", r"lib/rustlib/rx-none-elf/lib/.*"),
+] + [(pkg, rf"lib/rustlib/{t}/lib/.*") for pkg, t in RX_CORES.items()] + [
     ("cargo", r"bin/cargo(\.exe)?"),
     ("rust-src", r"lib/rustlib/src/.*"),
     ("llvm-tools", r"bin/(llvm-[a-z0-9]+|rx-elf-[a-z0-9]+|ld\.lld)(\.exe)?"),
@@ -116,7 +128,8 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     for pkg in sorted(by_pkg):
         name = name_in_tarball(pkg, host)
-        # rust-src and rx-core are the same for every host (target "*").
+        # rust-src and the rx-core components are the same for every host
+        # (target "*").
         top = f"{pkg}-{version}" if pkg in SHARED else f"{pkg}-{version}-{host}"
         out = os.path.join(outdir, top + ".tar.xz")
         with open(out, "wb") as f:
