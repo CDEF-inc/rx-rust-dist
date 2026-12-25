@@ -1,6 +1,6 @@
 # rx-rust-dist
 
-A rustup dist server for the [rx-rust](https://github.com/CDEF-inc/rx-rust) toolchain: Rust for Renesas RX (`rx-none-elf`), for x86-64 Linux and x86-64 Windows. rustup installs it next to your other toolchains.
+A rustup dist server for the [rx-rust](https://github.com/CDEF-inc/rx-rust) toolchain: Rust for Renesas RX (`rxv1-none-elf`, `rxv2f-none-elf`, `rxv3f-none-elf`, `rxv3fd-none-elf`), for x86-64 Linux and x86-64 Windows. rustup installs it next to your other toolchains.
 
 > **This is not an official Rust release.** CDEF, Inc. builds it from [CDEF-inc/rust](https://github.com/CDEF-inc/rust), a fork of [rust-lang/rust](https://github.com/rust-lang/rust) that adds the RX target. The Rust project does not make it, endorse it or support it. Report problems here or in [rx-rust](https://github.com/CDEF-inc/rx-rust/issues), not to the Rust project.
 
@@ -9,31 +9,31 @@ A rustup dist server for the [rx-rust](https://github.com/CDEF-inc/rx-rust) tool
 Set `RUSTUP_DIST_SERVER` for the install only, and name the toolchain with its date (the list is in [Toolchains](#toolchains)):
 
 ```bash
-RUSTUP_DIST_SERVER=https://cdef-inc.github.io/rx-rust-dist rustup toolchain install 1.100.0-2026-11-18
+RUSTUP_DIST_SERVER=https://cdef-inc.github.io/rx-rust-dist rustup toolchain install 1.101.0-2026-12-25
 ```
 
 In PowerShell:
 
 ```powershell
 $env:RUSTUP_DIST_SERVER = "https://cdef-inc.github.io/rx-rust-dist"
-rustup toolchain install 1.100.0-2026-11-18
+rustup toolchain install 1.101.0-2026-12-25
 Remove-Item Env:RUSTUP_DIST_SERVER
 ```
 
 - Do not set `RUSTUP_DIST_SERVER` for good. While it is set, rustup looks for official toolchains (`rustup update stable`) on this server too, and fails.
-- Using the toolchain does not need the variable: `cargo +1.100.0-2026-11-18 build`, or a `rust-toolchain.toml`:
+- Using the toolchain does not need the variable: `cargo +1.101.0-2026-12-25 build`, or a `rust-toolchain.toml`:
 
   ```toml
   [toolchain]
-  channel = "1.100.0-2026-11-18"
+  channel = "1.101.0-2026-12-25"
   ```
 
   If the toolchain is not installed, rustup tries to fetch it from the official server, where it does not exist: the build stops with an error, and you install it as above.
-- To remove it: `rustup toolchain uninstall 1.100.0-2026-11-18`.
+- To remove it: `rustup toolchain uninstall 1.101.0-2026-12-25`.
 
 ## Build for RX
 
-From the 1.101 toolchain on (`1.101.0-DATE`), there is one RX target per instruction set and FPU, each with its prebuilt `core`, `alloc` and `compiler_builtins` (an `rx-core-*` component, in every profile):
+From the 1.101 toolchain on (`1.101.0-2026-12-25`), there is one RX target per instruction set and FPU, each with its prebuilt `core`, `alloc` and `compiler_builtins` (an `rx-core-*` component, in every profile):
 
 | Target | Component | Devices |
 |---|---|---|
@@ -45,7 +45,7 @@ From the 1.101 toolchain on (`1.101.0-DATE`), there is one RX target per instruc
 The `f` targets use the FPU (and on `rxv3fd`, the DFPU) with `flush-denormals` on: denormals become zero. Code that needs IEEE-exact denormals uses `rxv1-none-elf` or `-C target-feature=-flush-denormals`.
 
 ```bash
-cargo +1.101.0-DATE build --release --target rxv3fd-none-elf
+cargo +1.101.0-2026-12-25 build --release --target rxv3fd-none-elf
 ```
 
 `rx-none-elf` (component `rx-core`) is deprecated: the 1.101 toolchain still has it, unchanged, and the 1.102 one will not.
@@ -68,11 +68,11 @@ rx-rust's README covers the rest: linker scripts, start-up code, the calling con
 
 ## Toolchains
 
-A toolchain is named after the Rust release that rustc is based on and the date of the rx-rust release: `1.100.0-2026-11-18` is rx-rust's [toolchain-2026-11-18](https://github.com/CDEF-inc/rx-rust/releases/tag/toolchain-2026-11-18), based on Rust 1.100.0. rustup does not allow other names, and the official server has no toolchain of that name: an official `1.100.0` is dated the day it came out.
+A toolchain is named after the Rust release that rustc is based on and the date of the rx-rust release: `1.101.0-2026-12-25` is rx-rust's [toolchain-2026-12-25](https://github.com/CDEF-inc/rx-rust/releases/tag/toolchain-2026-12-25), based on Rust 1.101.0. rustup does not allow other names, and the official server has no toolchain of that name: an official `1.101.0` is dated the day it came out.
 
-`rustc -V` says which one you have: `rustc 1.100.0 (c8a526039 2026-11-18) (CDEF-inc RX fork)`.
+`rustc -V` says which one you have: `rustc 1.101.0 (43d0f3edb 2026-12-25) (CDEF-inc RX fork)`.
 
-`rustup toolchain list` shows only the names, so `1.100.0-2026-11-18` looks like an official toolchain there. To see which installed toolchains are for RX, ask each rustc:
+`rustup toolchain list` shows only the names, so `1.101.0-2026-12-25` looks like an official toolchain there. To see which installed toolchains are for RX, ask each rustc:
 
 ```bash
 for t in $(rustup toolchain list | cut -d' ' -f1); do
@@ -80,15 +80,15 @@ for t in $(rustup toolchain list | cut -d' ' -f1); do
 done
 ```
 
-The RX ones end in `(CDEF-inc RX fork)`, and `rustc +TC --print target-list` lists `rx-none-elf` for them. In PowerShell: `rustup toolchain list | ForEach-Object { $t = ($_ -split ' ')[0]; "{0,-45} {1}" -f $t, (rustc "+$t" -V) }`.
+The RX ones end in `(CDEF-inc RX fork)`, and `rustc +TC --print target-list` lists the RX targets for them (`rxv1-none-elf` and the rest; `rx-none-elf` before 1.101). In PowerShell: `rustup toolchain list | ForEach-Object { $t = ($_ -split ' ')[0]; "{0,-45} {1}" -f $t, (rustc "+$t" -V) }`.
 
 For a name that stands out in the list, link an alias after the install:
 
 ```bash
-rustup toolchain link rx-2026-11-18 "$(rustc +1.100.0-2026-11-18 --print sysroot)"
+rustup toolchain link rx-2026-12-25 "$(rustc +1.101.0-2026-12-25 --print sysroot)"
 ```
 
-Then `cargo +rx-2026-11-18 build` works too. The alias shares the files: add or remove components with the original name (an alias takes no `--toolchain`), and keep the original name in a `rust-toolchain.toml` you commit, since the alias exists only on your machine. After uninstalling the toolchain, `rustup toolchain uninstall rx-2026-11-18` removes the alias (only the link).
+Then `cargo +rx-2026-12-25 build` works too. The alias shares the files: add or remove components with the original name (an alias takes no `--toolchain`), and keep the original name in a `rust-toolchain.toml` you commit, since the alias exists only on your machine. After uninstalling the toolchain, `rustup toolchain uninstall rx-2026-12-25` removes the alias (only the link).
 
 The toolchains and their components are in [Releases](https://github.com/CDEF-inc/rx-rust-dist/releases).
 

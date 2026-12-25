@@ -23,7 +23,7 @@ on:
         default: false
 
 env:
-  TEST_TAG: toolchain-2026-11-18
+  TEST_TAG: toolchain-2026-12-25
   BASE_URL: https://github.com/${{ github.repository }}/releases/download
 
 permissions:

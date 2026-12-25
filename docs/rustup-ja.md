@@ -1,6 +1,6 @@
 # rustup で入れた RX ツールチェーンの使い方
 
-rustup で CDEF-inc の RX ツールチェーン（rustc 1.100.0 + RX、`rx-none-elf`）を
+rustup で CDEF-inc の RX ツールチェーン（rustc 1.101.0 + RX）を
 入れた後、RX 向けのプログラムをビルドするまでの手順。
 
 出典: [rx-rust](https://github.com/CDEF-inc/rx-rust) の README（"Writing a program",
@@ -10,7 +10,7 @@ rustup で CDEF-inc の RX ツールチェーン（rustc 1.100.0 + RX、`rx-none
 ## 1. インストールの確認
 
 ```sh
-rustup toolchain list            # 入れた名前（例: 1.100.0-2026-11-18）。以下 <TC>
+rustup toolchain list            # 入れた名前（例: 1.101.0-2026-12-25）。以下 <TC>
 rustup run <TC> rustc -V
 rustup component list --toolchain <TC> --installed
 ```
@@ -18,10 +18,10 @@ rustup component list --toolchain <TC> --installed
 参考: インストールは dist サーバを指定して行う。
 
 ```sh
-RUSTUP_DIST_SERVER=https://cdef-inc.github.io/rx-rust-dist rustup toolchain install 1.100.0-2026-11-18
+RUSTUP_DIST_SERVER=https://cdef-inc.github.io/rx-rust-dist rustup toolchain install 1.101.0-2026-12-25
 ```
 
-1.101 のツールチェーン（`1.101.0-日付`）からは、RX のターゲットが命令セットと FPU ごとに
+1.101 のツールチェーン（`1.101.0-2026-12-25` 以降）からは、RX のターゲットが命令セットと FPU ごとに
 分かれ、それぞれのビルド済み `core`、`alloc`、`compiler_builtins` がコンポーネント
 `rx-core-rxv1`・`rx-core-rxv2f`・`rx-core-rxv3f`・`rx-core-rxv3fd` としてどのプロファイルにも入る。
 
@@ -46,7 +46,7 @@ installed の一覧に `rx-core` があることを確かめる。
 
 ### どのツールチェーンが RX 用か
 
-`rustup toolchain list` には名前しか出ず、`1.100.0-2026-11-18` は公式の
+`rustup toolchain list` には名前しか出ず、`1.101.0-2026-12-25` は公式の
 ツールチェーンと見分けがつかない。RX 用かどうかは rustc に聞く。
 
 ```sh
@@ -79,17 +79,17 @@ rustup は dist サーバのツールチェーンに `X.Y.Z-日付` 以外の名
 一覧で見分けたいときは、入れた後に `rx-` で始まる別名をリンクで足す。
 
 ```sh
-rustup toolchain link rx-2026-11-18 "$(rustc +1.100.0-2026-11-18 --print sysroot)"
+rustup toolchain link rx-2026-12-25 "$(rustc +1.101.0-2026-12-25 --print sysroot)"
 ```
 
-PowerShell では `rustup toolchain link rx-2026-11-18 (rustc +1.100.0-2026-11-18 --print sysroot)`。
+PowerShell では `rustup toolchain link rx-2026-12-25 (rustc +1.101.0-2026-12-25 --print sysroot)`。
 
-- `rustup toolchain list` に `rx-2026-11-18` が並び、`cargo +rx-2026-11-18 build` で使える。
+- `rustup toolchain list` に `rx-2026-12-25` が並び、`cargo +rx-2026-12-25 build` で使える。
 - 別名は中身を共有するだけなので、コンポーネントの追加
   （`rustup component add ... --toolchain`）と削除は元の名前で行う。別名には
   `--toolchain` が使えない。
 - 別名はその PC にしかない。リポジトリに置く `rust-toolchain.toml` には元の名前を書く。
-- 元のツールチェーンを消したら、別名も `rustup toolchain uninstall rx-2026-11-18` で消す。
+- 元のツールチェーンを消したら、別名も `rustup toolchain uninstall rx-2026-12-25` で消す。
   消すのはリンクだけ。
 
 ## 2. プロジェクトでツールチェーンを選ぶ
@@ -125,16 +125,7 @@ my-app/
 
 ### `.cargo/config.toml`
 
-```toml
-[build]
-target = "rx-none-elf"
-
-[target.rx-none-elf]
-# target-cpu: QEMU の RX62N は rxv1、RX72M は rxv3、RX74N / RX74M は rxv3e
-rustflags = ["-C", "link-arg=-Tlink.x", "-C", "target-cpu=rxv3"]
-```
-
-1.101 のツールチェーンでは、デバイスに合うターゲットを選ぶ（RX72M なら）:
+デバイスに合うターゲットを選ぶ（1 章の表）。RX72M なら:
 
 ```toml
 [build]
@@ -143,6 +134,19 @@ target = "rxv3fd-none-elf"
 [target.rxv3fd-none-elf]
 # RX74N / RX74M は "-C", "target-cpu=rxv3e" を足す
 rustflags = ["-C", "link-arg=-Tlink.x"]
+```
+
+QEMU の RX62N なら `rxv1-none-elf`（FPU を使うなら rustflags に `"-C", "target-feature=+fpu,+flush-denormals"`）。
+
+1.100 のツールチェーン（ターゲットは `rx-none-elf` だけ）では:
+
+```toml
+[build]
+target = "rx-none-elf"
+
+[target.rx-none-elf]
+# target-cpu: QEMU の RX62N は rxv1、RX72M は rxv3、RX74N / RX74M は rxv3e
+rustflags = ["-C", "link-arg=-Tlink.x", "-C", "target-cpu=rxv3"]
 ```
 
 `[unstable] build-std` は書かない。書いても `RUSTC_BOOTSTRAP` なしでは cargo が
@@ -220,7 +224,7 @@ MEMORY
 cargo build --release
 ```
 
-- **ビルド済みの core:** RXv1 のコードなので、どの RX コアでも動く。自分のクレートのコードは `target-cpu` と `target-feature` に従う。
+- **ビルド済みの core:** ターゲットごとに、その命令セットと FPU 向けにビルドしてある（`rx-none-elf` のものは RXv1 のコード）。自分のクレートのコードは `target-cpu` と `target-feature` に従う。
 - **ツールチェーンを替えたとき:** 前の版でビルドしたものは混ぜられないので、一度 `cargo clean` する。
 - **core もソースからビルドしたい場合:** `target-cpu` に合わせた `core` が欲しいときは `-Zbuild-std` を使う。不安定なオプションなので `RUSTC_BOOTSTRAP=1` と `rust-src` が要る（`1.100.0-2026-11-17` 以前はこの方法しかない）。
 
@@ -237,7 +241,7 @@ cargo build --release
 
 - **リンカ:** ツールチェーン付属の `rust-lld` を使う。GNU binutils は要らない。
 - **ビルドスクリプト:** ホストの C コンパイラ / リンカが要る。Windows では MSVC のリンカ（Visual Studio Build Tools）。
-- **出力:** `target/rx-none-elf/release/my-app`。
+- **出力:** `target/rxv3fd-none-elf/release/my-app`（`target/<ターゲット>/release/my-app`）。
 
 ## 5. 付属ツール
 
@@ -246,7 +250,7 @@ cargo build --release
 
 ```sh
 export PATH="$(rustup run <TC> rustc --print sysroot)/bin:$PATH"
-llvm-objdump -d target/rx-none-elf/release/my-app
+llvm-objdump -d target/rxv3fd-none-elf/release/my-app
 qemu-system-rx -cpu help
 ```
 
@@ -259,6 +263,6 @@ $env:PATH = "$(rustup run <TC> rustc --print sysroot)\bin;$env:PATH"
 ## 6. 補足
 
 - **C 関数名:** RX では先頭に `_` が付く（`extern "C" fn add_mul` → `_add_mul`）。
-- **浮動小数点:** 既定は soft-float。FPU / DFPU を使うには rustflags に `"-C", "target-feature=+flush-denormals"` を足す（RX62N の FPU なら `+fpu,+flush-denormals`）。非正規化数は ±0 になる。詳細は README の "Floating point"。
+- **浮動小数点:** f の付くターゲットは FPU（rxv3fd は DFPU も）を使い、非正規化数は ±0 になる（`flush-denormals`）。`rxv1-none-elf` と `rx-none-elf` は soft-float で、FPU を使うには rustflags に `"-C", "target-feature=+fpu,+flush-denormals"` を足す。詳細は rx-rust の README の "Floating point"。
 - **コードサイズ:** `-C target-feature=+relax` でリンカ緩和が効き、`.text` が約 3 % 減る。
 - **ABI:** ターゲットと ABI の説明は CDEF-inc/rust の `src/doc/rustc/src/platform-support/rx-none-elf.md`。
